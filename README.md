@@ -4,6 +4,16 @@ This project demonstrates a Credit Card Approval Prediction System using Python,
 
 The repository includes project documentation, ER diagram, preprocessing notes, model-building notes, and a runnable Flask web application with a modern credit-card themed interface.
 
+## Live Demo
+
+GitHub Pages can host the static browser demo:
+
+```text
+https://gayatri1306-daggubati.github.io/creditcard_approval/
+```
+
+The Flask backend version should be run locally or hosted on a Python platform such as Render.
+
 ## Project Structure
 
 ```text
@@ -68,4 +78,3 @@ http://127.0.0.1:5000/
 - Approval or rejection result page.
 - Risk category and prediction score display.
 - GitHub-ready documentation folders.
-

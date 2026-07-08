@@ -41,11 +41,43 @@ function calculatePreviewScore() {
     const finalScore = Math.max(0, Math.min(100, Math.round(score)));
     meter.style.width = `${finalScore}%`;
     scoreText.textContent = `${finalScore}% profile strength`;
+
+    return finalScore;
 }
 
 if (form) {
     form.addEventListener("input", calculatePreviewScore);
     form.addEventListener("change", calculatePreviewScore);
+    form.addEventListener("submit", (event) => {
+        if (!form.hasAttribute("data-static-predict")) {
+            return;
+        }
+
+        event.preventDefault();
+
+        const score = calculatePreviewScore();
+        const approved = score >= 60;
+        const result = document.querySelector("#staticResult");
+        const card = result?.querySelector(".result-card");
+
+        document.querySelector("#staticApplicant").textContent =
+            form.querySelector('[name="applicant_name"]').value || "Applicant";
+        document.querySelector("#staticBadge").textContent = approved
+            ? "Credit Card Approved"
+            : "Credit Card Rejected";
+        document.querySelector("#staticRing").style.setProperty("--score", score);
+        document.querySelector("#staticScore").textContent = `${score}%`;
+        document.querySelector("#staticRisk").textContent =
+            score >= 80 ? "Low Risk" : score >= 60 ? "Moderate Risk" : "High Risk";
+        document.querySelector("#staticMessage").textContent = approved
+            ? "The applicant profile shows healthy repayment behavior and acceptable financial risk."
+            : "The applicant profile needs stronger repayment history or lower risk indicators before approval.";
+
+        card.classList.toggle("approved", approved);
+        card.classList.toggle("rejected", !approved);
+        result.hidden = false;
+        result.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
     calculatePreviewScore();
 }
 
