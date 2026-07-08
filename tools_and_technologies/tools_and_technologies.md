@@ -4,6 +4,7 @@ The Loan Approval Prediction System was developed using a set of powerful Python
 
 ## Technology Stack
 
+
 | Tool / Library | Purpose | Official Link |
 | --- | --- | --- |
 | Anaconda Navigator | Desktop graphical user interface used to launch applications and manage Python packages and environments for data science. | [Anaconda Navigator](https://www.anaconda.com/download) |
